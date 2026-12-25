@@ -60,7 +60,7 @@ function freq(n){const m=/^([A-G])([#b]?)(\d)$/.exec(n);const s=NT[m[1]]+(m[2]==
 function play(f,dur,vol=1){const a=ac(),t=a.currentTime,g=a.createGain(),d=Math.max(.4,Math.min(dur,3*Math.pow(261/f,.6)));g.connect(a.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42*vol,t+.005);g.gain.exponentialRampToValueAtTime(.13*vol,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+d);
 [[1,.8,'triangle'],[2,.4,'sine'],[3,.2,'sine'],[4,.1,'sine'],[5,.05,'sine']].forEach(([m,v,ty])=>{if(f*m>9000)return;const o=a.createOscillator(),q=a.createGain();o.type=ty;o.frequency.value=f*m;q.gain.value=v;o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.05)})}
 const mf=m=>440*Math.pow(2,(m-69)/12);
-const A=new Audio('lagu.mp3');A.preload='auto';let aSrc=null,fi=null;
+const A=new Audio('lagu (1).mp3');A.preload='auto';let aSrc=null,fi=null;
 const loadAudio=()=>new Promise((ok,no)=>{if(A.readyState>=3)return ok();A.addEventListener('canplaythrough',ok,{once:true});A.addEventListener('error',()=>no(),{once:true});A.load();setTimeout(ok,4000)});
 function startAudio(){clearInterval(fi);A.volume=1;A.currentTime=TS;A.play();aSrc=1}
 function stopAudio(){clearInterval(fi);A.pause();aSrc=null}
